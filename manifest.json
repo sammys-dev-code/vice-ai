@@ -1,0 +1,20 @@
+
+{
+  "name": "VICE AI",
+  "short_name": "VICE",
+  "description": "Tu asistente personal inteligente",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0712",
+  "theme_color": "#10091e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
