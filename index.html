@@ -8,61 +8,285 @@
 <meta name="description" content="VICE, tu asistente inteligente personal.">
 <link rel="manifest" href="manifest.json">
 <title>VICE AI</title>
+
 <style>
-:root{color-scheme:dark;--bg:#0b0712;--panel:#140e20;--panel2:#1d1430;--purple:#985cff;--light:#c5a5ff;--text:#f6f0ff;--muted:#a89bb9}
+:root{
+--bg:#0b0712;
+--panel:#140e20;
+--panel2:#1d1430;
+--purple:#985cff;
+--light:#c5a5ff;
+--text:#f6f0ff;
+--muted:#a89bb9
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#352052 0%,var(--bg) 55%);color:var(--text);font:15px system-ui,Segoe UI,sans-serif;height:100dvh;overflow:hidden}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% -20%,#352052 0%,var(--bg) 55%);
+color:var(--text);
+font:15px system-ui,Segoe UI,sans-serif;
+height:100dvh;
+overflow:hidden
+}
 button,input,textarea{font:inherit}
 button{cursor:pointer;color:var(--text);border:0}
-.app{height:100dvh;max-width:900px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-header{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:2px}
-.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#b77aff,#6326c8);display:grid;place-items:center;box-shadow:0 0 24px #985cff55}
+.app{
+height:100dvh;
+max-width:900px;
+margin:auto;
+display:flex;
+flex-direction:column;
+padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)
+}
+header{
+height:68px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #ffffff12;
+flex-shrink:0
+}
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+font-size:21px;
+font-weight:800;
+letter-spacing:2px
+}
+.logo{
+width:39px;
+height:39px;
+border-radius:13px;
+background:linear-gradient(145deg,#b77aff,#6326c8);
+display:grid;
+place-items:center;
+box-shadow:0 0 24px #985cff55
+}
 .logo svg{width:25px;height:25px}
-.sub{font-size:10px;color:var(--light);letter-spacing:3px;font-weight:600}
-.iconbtn{background:var(--panel2);border:1px solid #ffffff15;border-radius:12px;width:42px;height:42px;font-size:19px}
-main{flex:1;overflow-y:auto;padding:20px 2px 16px;scroll-behavior:smooth}
-.welcome{text-align:center;padding:11vh 15px 25px}
-.welcome .orb{margin:0 auto 20px;width:82px;height:82px;border-radius:28px;background:linear-gradient(145deg,#b77aff,#5722b2);display:grid;place-items:center;box-shadow:0 0 55px #985cff55}
-.welcome h1{font-size:29px;margin:0 0 8px;letter-spacing:1px}
-.welcome p{color:var(--muted);line-height:1.6;margin:0 auto;max-width:350px}
-.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:24px}
-.suggestions button{background:#1b1230;border:1px solid #9a65e833;padding:10px 13px;border-radius:20px;color:#d9c6f7;font-size:12px}
-.msg{display:flex;margin:14px 0;gap:10px;align-items:flex-start}
+.sub{
+font-size:10px;
+color:var(--light);
+letter-spacing:3px;
+font-weight:600
+}
+.iconbtn{
+background:var(--panel2);
+border:1px solid #ffffff15;
+border-radius:12px;
+width:42px;
+height:42px;
+font-size:19px
+}
+main{
+flex:1;
+overflow-y:auto;
+padding:20px 2px 16px;
+scroll-behavior:smooth
+}
+.welcome{
+text-align:center;
+padding:11vh 15px 25px
+}
+.welcome .orb{
+margin:0 auto 20px;
+width:82px;
+height:82px;
+border-radius:28px;
+background:linear-gradient(145deg,#b77aff,#5722b2);
+display:grid;
+place-items:center;
+box-shadow:0 0 55px #985cff55
+}
+.welcome h1{
+font-size:29px;
+margin:0 0 8px;
+letter-spacing:1px
+}
+.welcome p{
+color:var(--muted);
+line-height:1.6;
+margin:0 auto;
+max-width:350px
+}
+.suggestions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:24px
+}
+.suggestions button{
+background:#1b1230;
+border:1px solid #9a65e833;
+padding:10px 13px;
+border-radius:20px;
+color:#d9c6f7;
+font-size:12px
+}
+.msg{
+display:flex;
+margin:14px 0;
+gap:10px;
+align-items:flex-start
+}
 .msg.user{justify-content:flex-end}
-.bubble{max-width:min(82%,650px);padding:13px 15px;border-radius:17px;background:var(--panel2);line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.user .bubble{background:linear-gradient(135deg,#6736a5,#482477);border-bottom-right-radius:5px}
-.assistant .bubble{border:1px solid #ffffff10;border-bottom-left-radius:5px}
-.avatar{width:29px;height:29px;flex-shrink:0;border-radius:10px;background:#382052;color:#d6b8ff;display:grid;place-items:center;font-size:11px;font-weight:bold}
-.composer{padding:10px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid #ffffff12;flex-shrink:0}
-.inputbox{display:flex;align-items:flex-end;gap:8px;background:#171023;border:1px solid #ffffff18;border-radius:19px;padding:8px}
-textarea{flex:1;resize:none;max-height:130px;min-height:42px;border:0;outline:0;background:transparent;color:var(--text);padding:11px 8px}
+.bubble{
+max-width:min(82%,650px);
+padding:13px 15px;
+border-radius:17px;
+background:var(--panel2);
+line-height:1.55;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+.user .bubble{
+background:linear-gradient(135deg,#6736a5,#482477);
+border-bottom-right-radius:5px
+}
+.assistant .bubble{
+border:1px solid #ffffff10;
+border-bottom-left-radius:5px
+}
+.avatar{
+width:29px;
+height:29px;
+flex-shrink:0;
+border-radius:10px;
+background:#382052;
+color:#d6b8ff;
+display:grid;
+place-items:center;
+font-size:11px;
+font-weight:bold
+}
+.composer{
+padding:10px 0 max(12px,env(safe-area-inset-bottom));
+border-top:1px solid #ffffff12;
+flex-shrink:0
+}
+.inputbox{
+display:flex;
+align-items:flex-end;
+gap:8px;
+background:#171023;
+border:1px solid #ffffff18;
+border-radius:19px;
+padding:8px
+}
+textarea{
+flex:1;
+resize:none;
+max-height:130px;
+min-height:42px;
+border:0;
+outline:0;
+background:transparent;
+color:var(--text);
+padding:11px 8px
+}
 textarea::placeholder{color:#837792}
-.send{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#b77aff,#7136c5);font-size:20px}
+.send{
+width:43px;
+height:43px;
+border-radius:14px;
+background:linear-gradient(145deg,#b77aff,#7136c5);
+font-size:20px
+}
 .send:disabled{opacity:.45}
-.foot{text-align:center;color:#766a86;font-size:10px;margin-top:8px}
-.overlay{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
-.dialog{width:100%;max-width:420px;background:#171023;border:1px solid #ffffff20;border-radius:22px;padding:21px;box-shadow:0 20px 70px #0009}
-.dialog h2{margin:0 0 7px}.dialog p{color:var(--muted);font-size:13px;line-height:1.5}
-.field{width:100%;background:#0e0918;border:1px solid #ffffff20;border-radius:12px;padding:13px;color:white;outline:none;margin:7px 0 13px}
-.primary{width:100%;padding:13px;border-radius:12px;background:linear-gradient(120deg,#a66aff,#6e36c4);font-weight:700;margin-top:5px}
-.secondary{width:100%;padding:12px;border-radius:12px;background:#2a2038;margin-top:9px}
-.status{font-size:11px;color:#bba7d5;margin-top:8px}
-@media(min-width:700px){.app{padding-left:24px;padding-right:24px}.welcome{padding-top:12vh}}
+.foot{
+text-align:center;
+color:#766a86;
+font-size:10px;
+margin-top:8px
+}
+.overlay{
+position:fixed;
+inset:0;
+background:#000a;
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+z-index:5
+}
+.dialog{
+width:100%;
+max-width:420px;
+background:#171023;
+border:1px solid #ffffff20;
+border-radius:22px;
+padding:21px;
+box-shadow:0 20px 70px #0009
+}
+.dialog h2{margin:0 0 7px}
+.dialog p{
+color:var(--muted);
+font-size:13px;
+line-height:1.5
+}
+.field{
+width:100%;
+background:#0e0918;
+border:1px solid #ffffff20;
+border-radius:12px;
+padding:13px;
+color:white;
+outline:none;
+margin:7px 0 13px
+}
+.primary{
+width:100%;
+padding:13px;
+border-radius:12px;
+background:linear-gradient(120deg,#a66aff,#6e36c4);
+font-weight:700;
+margin-top:5px
+}
+.secondary{
+width:100%;
+padding:12px;
+border-radius:12px;
+background:#2a2038;
+margin-top:9px
+}
+.status{
+font-size:11px;
+color:#bba7d5;
+margin-top:8px
+}
+@media(min-width:700px){
+.app{padding-left:24px;padding-right:24px}
+.welcome{padding-top:12vh}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
   <div class="brand">
-    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2 4 13h7l-1 9 10-13h-7l-1-7Z"/></svg></div>
-    <div>VICE<div class="sub">PERSONAL AI</div></div>
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M12 2 4 13h7l-1 9 10-13h-7l-1-7Z"/>
+      </svg>
+    </div>
+    <div>
+      VICE
+      <div class="sub">PERSONAL AI</div>
+    </div>
   </div>
   <button class="iconbtn" id="settingsBtn" aria-label="Configuración">⚙</button>
 </header>
+
 <main id="chat">
   <section class="welcome" id="welcome">
-    <div class="orb"><svg viewBox="0 0 24 24" width="43" fill="none" stroke="white" stroke-width="1.7"><path d="M12 2 4 13h7l-1 9 10-13h-7l-1-7Z"/></svg></div>
+    <div class="orb">
+      <svg viewBox="0 0 24 24" width="43" fill="none" stroke="white" stroke-width="1.7">
+        <path d="M12 2 4 13h7l-1 9 10-13h-7l-1-7Z"/>
+      </svg>
+    </div>
     <h1>Hola, soy VICE.</h1>
     <p>Tu asistente personal. Estoy aquí para ayudarte a pensar, crear y resolver cosas.</p>
     <div class="suggestions">
@@ -72,6 +296,7 @@ textarea::placeholder{color:#837792}
     </div>
   </section>
 </main>
+
 <div class="composer">
   <div class="inputbox">
     <textarea id="prompt" rows="1" placeholder="Escribe a VICE..." aria-label="Mensaje"></textarea>
@@ -79,19 +304,24 @@ textarea::placeholder{color:#837792}
   </div>
   <div class="foot">VICE puede cometer errores. Comprueba la información importante.</div>
 </div>
+
 </div>
 
 <div class="overlay" id="settings">
  <div class="dialog">
   <h2>Configuración</h2>
   <p>Conecta tu propia API Key de Gemini. Se guarda en el almacenamiento local de este dispositivo.</p>
+
   <label for="apiKey">Gemini API Key</label>
   <input class="field" id="apiKey" type="password" placeholder="Pega tu API Key">
-  <label for="model">Modelo</label>
-  <input class="field" id="model" value="gemini-2.5-flash">
+
+  <label for="model">Modelo Gemini</label>
+  <input class="field" id="model" value="gemini-3.5-flash-lite">
+
   <button class="primary" id="saveSettings">Guardar configuración</button>
   <button class="secondary" id="clearHistory">Borrar historial</button>
   <button class="secondary" id="closeSettings">Cerrar</button>
+
   <div class="status" id="settingsStatus"></div>
  </div>
 </div>
@@ -99,86 +329,232 @@ textarea::placeholder{color:#837792}
 <script>
 const $=id=>document.getElementById(id);
 const STORE="vice_mobile_v1";
-let data=JSON.parse(localStorage.getItem(STORE)||'{"key":"","model":"gemini-2.5-flash","history":[],"memory":""}');
+const DEFAULT_MODEL="gemini-3.5-flash-lite";
+
+let data;
+
+try{
+  data=JSON.parse(localStorage.getItem(STORE))||{};
+}catch(e){
+  data={};
+}
+
+data.key=data.key||"";
+data.model=data.model||DEFAULT_MODEL;
+data.history=Array.isArray(data.history)?data.history:[];
+data.memory=data.memory||"";
+
+// Migración automática del modelo anterior
+if(data.model==="gemini-2.5-flash"){
+  data.model=DEFAULT_MODEL;
+}
+
+function save(){
+  localStorage.setItem(STORE,JSON.stringify(data));
+}
+
+save();
+
 let busy=false;
 
-function save(){localStorage.setItem(STORE,JSON.stringify(data))}
-function welcome(){ $("welcome").style.display=data.history.length?"none":"block" }
+function welcome(){
+  $("welcome").style.display=data.history.length?"none":"block";
+}
+
 function addMessage(role,text,saveIt=true){
   $("welcome").style.display="none";
+
   const row=document.createElement("div");
   row.className="msg "+(role==="user"?"user":"assistant");
-  if(role!=="user"){const av=document.createElement("div");av.className="avatar";av.textContent="V";row.appendChild(av)}
-  const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=text;row.appendChild(bubble);
-  $("chat").appendChild(row);$("chat").scrollTop=$("chat").scrollHeight;
-  if(saveIt){data.history.push({role,text});data.history=data.history.slice(-100);save()}
+
+  if(role!=="user"){
+    const av=document.createElement("div");
+    av.className="avatar";
+    av.textContent="V";
+    row.appendChild(av);
+  }
+
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.textContent=text;
+  row.appendChild(bubble);
+
+  $("chat").appendChild(row);
+  $("chat").scrollTop=$("chat").scrollHeight;
+
+  if(saveIt){
+    data.history.push({role,text});
+    data.history=data.history.slice(-100);
+    save();
+  }
+
   return row;
 }
+
 function renderHistory(){
   data.history.forEach(m=>addMessage(m.role,m.text,false));
   welcome();
 }
+
 function openSettings(){
   $("apiKey").value=data.key||"";
-  $("model").value=data.model||"gemini-2.5-flash";
+  $("model").value=data.model||DEFAULT_MODEL;
   $("settings").style.display="flex";
 }
+
 $("settingsBtn").onclick=openSettings;
-$("closeSettings").onclick=()=>$("settings").style.display="none";
+
+$("closeSettings").onclick=()=>{
+  $("settings").style.display="none";
+};
+
 $("saveSettings").onclick=()=>{
   data.key=$("apiKey").value.trim();
-  data.model=$("model").value.trim()||"gemini-2.5-flash";
-  save();$("settingsStatus").textContent="Configuración guardada.";
-  setTimeout(()=>$("settings").style.display="none",650);
+  data.model=$("model").value.trim()||DEFAULT_MODEL;
+
+  save();
+
+  $("settingsStatus").textContent="Configuración guardada.";
+
+  setTimeout(()=>{
+    $("settings").style.display="none";
+  },650);
 };
+
 $("clearHistory").onclick=()=>{
   if(confirm("¿Borrar todas las conversaciones guardadas?")){
-    data.history=[];save();
-    $("chat").innerHTML="";$("chat").appendChild($("welcome"));
+    data.history=[];
+    save();
+
+    $("chat").innerHTML="";
+    $("chat").appendChild($("welcome"));
     $("welcome").style.display="block";
+
     $("settingsStatus").textContent="Historial borrado.";
   }
 };
+
 async function send(){
   const prompt=$("prompt").value.trim();
+
   if(!prompt||busy)return;
-  if(!data.key){openSettings();$("settingsStatus").textContent="Primero añade tu API Key de Gemini.";return}
-  $("prompt").value="";$("prompt").style.height="42px";
+
+  if(!data.key){
+    openSettings();
+    $("settingsStatus").textContent="Primero añade tu API Key de Gemini.";
+    return;
+  }
+
+  $("prompt").value="";
+  $("prompt").style.height="42px";
+
   addMessage("user",prompt);
-  busy=true;$("sendBtn").disabled=true;
+
+  busy=true;
+  $("sendBtn").disabled=true;
+
   const waiting=addMessage("assistant","VICE está pensando…",false);
+
   try{
     const contents=data.history.slice(0,-1).slice(-30).map(m=>({
       role:m.role==="assistant"?"model":"user",
       parts:[{text:m.text}]
     }));
-    contents.push({role:"user",parts:[{text:prompt}]});
+
+    contents.push({
+      role:"user",
+      parts:[{text:prompt}]
+    });
+
     const response=await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(data.model)+":generateContent",
-      {method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":data.key},
-       body:JSON.stringify({
-         system_instruction:{parts:[{text:"Eres VICE, un asistente personal inteligente, cercano, creativo y directo. Responde en el idioma del usuario. Usa la memoria del usuario cuando sea relevante: "+(data.memory||"Sin memoria guardada.")}]},
-         contents,
-         generationConfig:{temperature:0.8,maxOutputTokens:2048}
-       })}
+      "https://generativelanguage.googleapis.com/v1beta/models/"+
+      encodeURIComponent(data.model)+":generateContent",
+      {
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "x-goog-api-key":data.key
+        },
+        body:JSON.stringify({
+          system_instruction:{
+            parts:[{
+              text:
+                "Eres VICE, un asistente personal inteligente, cercano, creativo y directo. "+
+                "Responde en el idioma del usuario. "+
+                "Usa la memoria del usuario cuando sea relevante: "+
+                (data.memory||"Sin memoria guardada.")
+            }]
+          },
+          contents,
+          generationConfig:{
+            temperature:0.8,
+            maxOutputTokens:2048
+          }
+        })
+      }
     );
+
     const result=await response.json();
-    if(!response.ok)throw new Error(result.error?.message||"Error HTTP "+response.status);
-    const answer=result.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("\n");
-    if(!answer)throw new Error("Gemini no devolvió una respuesta. Prueba otro modelo.");
+
+    if(!response.ok){
+      throw new Error(result.error?.message||"Error HTTP "+response.status);
+    }
+
+    const answer=result.candidates?.[0]?.content?.parts
+      ?.map(p=>p.text||"").join("\n");
+
+    if(!answer){
+      throw new Error("Gemini no devolvió una respuesta. Comprueba el modelo.");
+    }
+
     waiting.querySelector(".bubble").textContent=answer;
-    data.history.push({role:"assistant",text:answer});
-    data.history=data.history.slice(-100);save();
+
+    data.history.push({
+      role:"assistant",
+      text:answer
+    });
+
+    data.history=data.history.slice(-100);
+    save();
+
   }catch(e){
-    waiting.querySelector(".bubble").textContent="No pude responder: "+e.message;
-  }finally{busy=false;$("sendBtn").disabled=false;$("chat").scrollTop=$("chat").scrollHeight}
+    waiting.querySelector(".bubble").textContent=
+      "No pude responder: "+e.message;
+
+  }finally{
+    busy=false;
+    $("sendBtn").disabled=false;
+    $("chat").scrollTop=$("chat").scrollHeight;
+  }
 }
+
 $("sendBtn").onclick=send;
-$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});
-$("prompt").addEventListener("input",()=>{$("prompt").style.height="42px";$("prompt").style.height=Math.min($("prompt").scrollHeight,130)+"px"});
-document.querySelectorAll("[data-prompt]").forEach(b=>b.onclick=()=>{$("prompt").value=b.dataset.prompt;send()});
+
+$("prompt").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();
+    send();
+  }
+});
+
+$("prompt").addEventListener("input",()=>{
+  $("prompt").style.height="42px";
+  $("prompt").style.height=
+    Math.min($("prompt").scrollHeight,130)+"px";
+});
+
+document.querySelectorAll("[data-prompt]").forEach(b=>{
+  b.onclick=()=>{
+    $("prompt").value=b.dataset.prompt;
+    send();
+  };
+});
+
 renderHistory();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(console.error);
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("./sw.js").catch(console.error);
+}
 </script>
 </body>
 </html>
